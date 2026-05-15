@@ -13,7 +13,7 @@ Protocol (over plain TCP):
   2. Data transfer
      Each chunk is framed as:
        [4-byte chunk index (big-endian uint32)]
-       [2-byte ciphertext length (big-endian uint16)]
+       [4-byte ciphertext length (big-endian uint32)]
        [12-byte AES-GCM nonce]
        [ciphertext + 16-byte GCM tag]
      A chunk index of 0xFFFFFFFF signals EOF; that frame carries no ciphertext

@@ -77,7 +77,7 @@ Sender                                      Receiver
   |  Both sides: ECDH(X25519) → HKDF-SHA256 → AES-256-GCM key
   |                                              |
   |  ── Data ─────────────────────────────────── |
-  |--- [4B idx][2B ct_len][12B nonce]            |
+  |--- [4B idx][4B ct_len][12B nonce]            |
   |    [ciphertext + 16B GCM tag] ─────────────>|  (repeated)
   |--- [4B 0xFFFFFFFF][32B SHA-256] ───────────>|
   |                                              |
@@ -98,7 +98,7 @@ Sender                                      Receiver
 - Chunk size: **1 MB** plaintext per chunk. Same rationale as Approach A.  
 - Per-chunk nonce: 12 bytes. First 4 bytes = chunk index (big-endian), remaining 8 bytes = zero. This guarantees nonce uniqueness within a session: for a 4 GB / 1 MB file there are 4096 chunks, far below the 2^32 counter limit.  
 - Per-chunk AAD (associated data): the 4-byte chunk index. This binds the ciphertext to its position in the stream; reordering or duplicating a chunk causes the AESGCM.decrypt call to fail.  
-- Frame layout: `[4B index][2B ct_len][12B nonce][ciphertext + 16B GCM tag]`.  
+- Frame layout: `[4B index][4B ct_len][12B nonce][ciphertext + 16B GCM tag]`.  
 - EOF sentinel: chunk index `0xFFFFFFFF` followed by the 32-byte raw SHA-256 digest.
 
 ### Exact Algorithms & Parameters
