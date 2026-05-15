@@ -1,0 +1,20 @@
+# Test file (4 GB — do not commit)
+test_4gb.bin
+
+# Received output files
+received_*
+*.tmp
+
+# Approach A — generated certificates
+approach-a-tls-mtls/certs/
+
+# Approach B — generated signing keys
+approach-b-encrypted-envelope/keys/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.pyd
